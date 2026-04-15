@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumière Clinic — Estética & Bem-Estar Premium</title>
+  <meta name="description" content="Lumière Clinic — Tratamentos estéticos de alta performance. Harmonização facial, Botox, Preenchimento e Skin Care com os melhores especialistas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF7F2;
+      --warm-white: #FDFCF9;
+      --sand: #EDE5D8;
+      --sand-mid: #D8CDBC;
+      --gold: #B8975A;
+      --gold-light: #D4B483;
+      --gold-pale: #F0E6D0;
+      --charcoal: #2C2825;
+      --brown-mid: #6B5B4E;
+      --brown-light: #9C8878;
+      --text-body: #4A413A;
+      --text-muted: #8C7F76;
+      --ff-serif: 'Cormorant Garamond', Georgia, serif;
+      --ff-sans: 'Jost', sans-serif;
+      --radius: 2px;
+      --transition: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--warm-white);
+      color: var(--text-body);
+      font-family: var(--ff-sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    /* ── CURSOR ── */
+    .cursor {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.3s, height 0.3s, opacity 0.3s;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease-out, width 0.3s, height 0.3s, opacity 0.3s;
+      opacity: 0.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 5vw;
+      height: 80px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.4s, box-shadow 0.4s, height 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(253, 252, 249, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--sand);
+      height: 68px;
+    }
+    .nav-logo {
+      font-family: var(--ff-serif);
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+    .nav-logo span { color: var(--gold); font-style: italic; }
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brown-mid);
+      text-decoration: none;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; right: 0; height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s;
+    }
+    .nav-links a:hover { color: var(--charcoal); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav-cta {
+      background: var(--charcoal);
+      color: var(--cream) !important;
+      padding: 0.65rem 1.6rem;
+      font-size: 0.72rem !important;
+      letter-spacing: 0.2em !important;
+      transition: background 0.3s, transform 0.2s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--gold) !important; transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 1px; background: var(--charcoal); transition: 0.3s; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      height: 100vh; min-height: 680px;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: 
+        linear-gradient(135deg, rgba(44,40,37,0.55) 0%, rgba(44,40,37,0.1) 60%, transparent 100%),
+        url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1800&q=90&auto=format') center/cover no-repeat;
+      transform: scale(1.04);
+      transition: transform 8s ease-out;
+    }
+    #hero.loaded .hero-bg { transform: scale(1); }
+    .hero-noise {
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      padding: 0 5vw;
+      max-width: 720px;
+      color: #fff;
+    }
+    .hero-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      display: flex; align-items: center; gap: 0.8rem;
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.3s forwards;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 40px; height: 1px; background: var(--gold-light);
+    }
+    .hero-h1 {
+      font-family: var(--ff-serif);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.08;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.55s forwards;
+    }
+    .hero-h1 em { font-style: italic; color: var(--gold-light); }
+    .hero-sub {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.8);
+      max-width: 460px;
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 1.2rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s 1s forwards;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--gold);
+      color: #fff;
+      padding: 1rem 2.2rem;
+      font-family: var(--ff-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none; cursor: pointer;
+      transition: background 0.3s, transform 0.25s, box-shadow 0.3s;
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(184,151,90,0.4);
+    }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: transparent;
+      color: #fff;
+      padding: 1rem 2.2rem;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.45);
+      transition: border-color 0.3s, background 0.3s, transform 0.25s;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-2px);
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 1s 1.4s forwards;
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 7rem 5vw; }
+    .section-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex; align-items: center; gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .section-tag::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+    .section-title {
+      font-family: var(--ff-serif);
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--charcoal);
+      margin-bottom: 1.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-body { font-size: 0.95rem; color: var(--text-muted); line-height: 1.9; max-width: 520px; }
+    .divider {
+      width: 40px; height: 1px; background: var(--gold);
+      margin: 1.5rem 0;
+    }
+
+    /* ── SOBRE ── */
+    #sobre { background: var(--cream); }
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .sobre-img-wrap {
+      position: relative;
+    }
+    .sobre-img-wrap img {
+      width: 100%; height: 560px;
+      object-fit: cover;
+      display: block;
+    }
+    .sobre-img-deco {
+      position: absolute;
+      bottom: -24px; right: -24px;
+      width: 180px; height: 180px;
+      border: 1px solid var(--gold);
+      z-index: -1;
+    }
+    .sobre-img-badge {
+      position: absolute;
+      top: 2rem; left: -2rem;
+      background: var(--charcoal);
+      color: #fff;
+      padding: 1.2rem 1.5rem;
+      text-align: center;
+    }
+    .sobre-img-badge strong {
+      display: block;
+      font-family: var(--ff-serif);
+      font-size: 2.4rem;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--gold-light);
+    }
+    .sobre-img-badge span { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7; }
+    .sobre-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+      margin-top: 3rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--sand);
+    }
+    .stat strong {
+      display: block;
+      font-family: var(--ff-serif);
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat span { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.06em; }
+
+    /* ── SERVIÇOS ── */
+    #servicos { background: var(--warm-white); }
+    .servicos-header {
+      max-width: 1200px; margin: 0 auto 4rem;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 2rem;
+    }
+    .servicos-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5px;
+    }
+    .service-card {
+      background: var(--cream);
+      padding: 2.8rem 2.4rem;
+      position: relative; overflow: hidden;
+      cursor: pointer;
+      transition: background 0.4s;
+      group: true;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(to right, var(--gold), var(--gold-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .service-card:hover { background: var(--charcoal); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover .service-icon { color: var(--gold-light); }
+    .service-card:hover .service-name { color: #fff; }
+    .service-card:hover .service-desc { color: rgba(255,255,255,0.6); }
+    .service-card:hover .service-link { color: var(--gold-light); }
+    .service-icon {
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: block;
+      transition: color 0.4s;
+    }
+    .service-num {
+      position: absolute; top: 2rem; right: 2rem;
+      font-family: var(--ff-serif);
+      font-size: 0.8rem;
+      color: var(--sand-mid);
+      transition: color 0.4s;
+    }
+    .service-card:hover .service-num { color: rgba(255,255,255,0.2); }
+    .service-name {
+      font-family: var(--ff-serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 0.8rem;
+      transition: color 0.4s;
+    }
+    .service-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      transition: color 0.4s;
+    }
+    .service-link {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.5rem;
+      transition: color 0.4s, gap 0.3s;
+    }
+    .service-card:hover .service-link { gap: 0.9rem; }
+
+    /* ── DIFERENCIAIS ── */
+    #diferenciais {
+      background: var(--charcoal);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    #diferenciais::before {
+      content: '';
+      position: absolute; top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,151,90,0.12), transparent 70%);
+      pointer-events: none;
+    }
+    .diferenciais-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.5fr;
+      gap: 7rem; align-items: center;
+    }
+    .diferenciais-left .section-title { color: #fff; }
+    .diferenciais-left .section-body { color: rgba(255,255,255,0.55); max-width: 100%; }
+    .diferenciais-list { display: flex; flex-direction: column; gap: 0; }
+    .diferencial-item {
+      padding: 2rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 1.5rem; align-items: start;
+      transition: padding-left 0.3s;
+    }
+    .diferencial-item:hover { padding-left: 0.5rem; }
+    .diferencial-item:first-child { border-top: 1px solid rgba(255,255,255,0.08); }
+    .diferencial-icon {
+      width: 48px; height: 48px;
+      border: 1px solid rgba(184,151,90,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      flex-shrink: 0;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .diferencial-item:hover .diferencial-icon {
+      background: rgba(184,151,90,0.15);
+      border-color: var(--gold-light);
+    }
+    .diferencial-title {
+      font-family: var(--ff-serif);
+      font-size: 1.2rem; font-weight: 400;
+      color: #fff; margin-bottom: 0.3rem;
+    }
+    .diferencial-desc { font-size: 0.83rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+    /* ── DEPOIMENTOS ── */
+    #depoimentos { background: var(--cream); }
+    .depoimentos-header {
+      max-width: 1200px; margin: 0 auto 4rem;
+      text-align: center;
+    }
+    .depoimentos-header .section-tag { justify-content: center; }
+    .depoimentos-header .section-tag::before { display: none; }
+    .slider-wrap {
+      max-width: 1200px; margin: 0 auto;
+      position: relative; overflow: hidden;
+    }
+    .slider-track {
+      display: flex;
+      transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .testimonial {
+      min-width: 33.333%;
+      padding: 0 1rem;
+      flex-shrink: 0;
+    }
+    .testimonial-inner {
+      background: var(--warm-white);
+      padding: 2.5rem;
+      position: relative;
+      height: 100%;
+    }
+    .testimonial-inner::before {
+      content: '\201C';
+      position: absolute; top: 1.5rem; right: 2rem;
+      font-family: var(--ff-serif);
+      font-size: 5rem;
+      line-height: 1;
+      color: var(--gold-pale);
+    }
+    .stars { color: var(--gold); font-size: 0.75rem; letter-spacing: 0.2em; margin-bottom: 1.2rem; }
+    .testimonial-text {
+      font-family: var(--ff-serif);
+      font-size: 1.05rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--charcoal);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+    .author-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--sand);
+    }
+    .author-name { font-size: 0.85rem; font-weight: 500; color: var(--charcoal); }
+    .author-title { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.06em; }
+    .slider-controls {
+      display: flex; justify-content: center; align-items: center;
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .slider-btn {
+      width: 44px; height: 44px;
+      border: 1px solid var(--sand-mid);
+      background: transparent; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--brown-mid);
+      font-size: 1rem;
+      transition: border-color 0.3s, background 0.3s, color 0.3s;
+    }
+    .slider-btn:hover { border-color: var(--gold); background: var(--gold); color: #fff; }
+    .slider-dots { display: flex; gap: 0.5rem; }
+    .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--sand-mid); cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .dot.active { background: var(--gold); transform: scale(1.3); }
+
+    /* ── ANTES & DEPOIS ── */
+    #resultados { background: var(--warm-white); }
+    .resultados-header {
+      max-width: 1200px; margin: 0 auto 4rem;
+    }
+    .gallery-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+    }
+    .gallery-item {
+      position: relative; overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      filter: grayscale(20%);
+    }
+    .gallery-item:hover img { transform: scale(1.06); filter: grayscale(0); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(44,40,37,0.7) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex; align-items: flex-end;
+      padding: 1.8rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-label {
+      color: #fff;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .gallery-label strong {
+      display: block;
+      font-family: var(--ff-serif);
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+      margin-bottom: 0.2rem;
+    }
+
+    /* ── CTA FINAL ── */
+    #cta-final {
+      background: 
+        linear-gradient(rgba(44,40,37,0.82), rgba(44,40,37,0.82)),
+        url('https://images.unsplash.com/photo-1519415387722-a1c3bbef716c?w=1600&q=85&auto=format') center/cover no-repeat fixed;
+      padding: 9rem 5vw;
+      text-align: center;
+      color: #fff;
+    }
+    .cta-inner { max-width: 680px; margin: 0 auto; }
+    .cta-inner .section-tag { justify-content: center; }
+    .cta-inner .section-tag::before { display: none; }
+    .cta-inner .section-title { color: #fff; margin: 0 auto 1.5rem; }
+    .cta-inner p {
+      font-size: 0.95rem; color: rgba(255,255,255,0.65);
+      margin-bottom: 3rem; line-height: 1.8;
+    }
+    .cta-buttons { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+    .btn-whatsapp {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: #25D366;
+      color: #fff;
+      padding: 1rem 2rem;
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      text-decoration: none;
+      border: none; cursor: pointer;
+      transition: background 0.3s, transform 0.25s, box-shadow 0.3s;
+    }
+    .btn-whatsapp:hover {
+      background: #1ebe5d;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.4);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1E1C1A;
+      color: rgba(255,255,255,0.6);
+      padding: 5rem 5vw 3rem;
+    }
+    .footer-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 4rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .footer-brand .nav-logo { display: block; margin-bottom: 1.2rem; color: #fff; }
+    .footer-brand p { font-size: 0.83rem; line-height: 1.8; max-width: 280px; }
+    .footer-social { display: flex; gap: 0.8rem; margin-top: 2rem; }
+    .social-link {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 0.75rem;
+      transition: border-color 0.3s, background 0.3s, color 0.3s;
+    }
+    .social-link:hover { border-color: var(--gold); background: var(--gold); color: #fff; }
+    .footer-title {
+      font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold-light); margin-bottom: 1.5rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-links a {
+      font-size: 0.83rem; color: rgba(255,255,255,0.5);
+      text-decoration: none; transition: color 0.3s;
+    }
+    .footer-links a:hover { color: #fff; }
+    .footer-contact { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item { display: flex; gap: 0.8rem; align-items: flex-start; font-size: 0.83rem; }
+    .contact-item span:first-child { color: var(--gold); font-size: 0.9rem; margin-top: 1px; }
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      padding-top: 2rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      font-size: 0.75rem;
+    }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wpp-float {
+      position: fixed; bottom: 2rem; right: 2rem;
+      z-index: 900;
+      width: 56px; height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.5rem;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: wppPulse 3s ease-in-out infinite;
+    }
+    .wpp-float:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(37,211,102,0.6); animation: none; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.6); opacity: 0.4; }
+    }
+    @keyframes wppPulse {
+      0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45); }
+      50% { box-shadow: 0 6px 40px rgba(37,211,102,0.7); }
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 1024px) {
+      .sobre-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+      .diferenciais-inner { grid-template-columns: 1fr; gap: 4rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
+      .testimonial { min-width: 50%; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 5rem 5vw; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid .gallery-item:last-child { display: none; }
+      .testimonial { min-width: 100%; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .sobre-img-badge { left: 0; }
+      .sobre-img-deco { display: none; }
+      .cta-inner .section-title { font-size: 2.2rem; }
+    }
+    @media (max-width: 480px) {
+      .hero-h1 { font-size: 2.6rem; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-grid .gallery-item:last-child { display: block; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    /* ── NAV MOBILE OPEN ── */
+    nav.open .nav-links {
+      display: flex; flex-direction: column;
+      position: fixed; inset: 0; top: 68px;
+      background: rgba(253,252,249,0.98);
+      backdrop-filter: blur(12px);
+      justify-content: center; align-items: center;
+      gap: 2.5rem; z-index: 999;
+    }
+    nav.open .nav-links a { font-size: 1.2rem; }
+    nav.open .hamburger span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+    nav.open .hamburger span:nth-child(2) { opacity: 0; }
+    nav.open .hamburger span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+  </style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/5500000000000?text=Olá! Gostaria de agendar uma avaliação." class="wpp-float" target="_blank" title="Fale conosco no WhatsApp" aria-label="WhatsApp">
+  &#x2709;
+</a>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Lumi<span>ère</span></a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#diferenciais">Diferenciais</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#resultados">Resultados</a></li>
+    <li><a href="https://wa.me/5500000000000" class="nav-cta" target="_blank">Agendar</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Clínica Premium de Estética</p>
+    <h1 class="hero-h1">Realce sua <em>beleza</em><br>natural</h1>
+    <p class="hero-sub">Tratamentos exclusivos com tecnologia de ponta e profissionais especializados, para uma versão ainda mais sofisticada de você.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5500000000000" class="btn-primary" target="_blank">
+        Agendar Avaliação →
+      </a>
+      <a href="#servicos" class="btn-ghost">Ver Tratamentos</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Role</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ SOBRE ═══════════════ -->
+<section id="sobre">
+  <div class="sobre-grid">
+    <div class="sobre-img-wrap" data-aos="fade-right" data-aos-duration="900">
+      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=85&auto=format" alt="Clínica Lumière — ambiente premium e sofisticado" loading="lazy" />
+      <div class="sobre-img-deco"></div>
+      <div class="sobre-img-badge">
+        <strong>12</strong>
+        <span>anos de expertise</span>
+      </div>
+    </div>
+    <div data-aos="fade-left" data-aos-duration="900" data-aos-delay="150">
+      <p class="section-tag">Sobre nós</p>
+      <h2 class="section-title">Arte & ciência a serviço<br>da sua <em>beleza</em></h2>
+      <div class="divider"></div>
+      <p class="section-body">A Lumière Clinic nasceu da crença de que a verdadeira beleza está em realçar o que é único em cada pessoa. Com mais de 12 anos de história, combinamos medicina estética de última geração com um atendimento humanizado e personalizado.</p>
+      <p class="section-body" style="margin-top:1rem;">Nossa equipe é formada por especialistas certificados internacionalmente, comprometidos com resultados naturais e duradouros, sempre priorizando a sua segurança e bem-estar.</p>
+      <div class="sobre-stats">
+        <div class="stat">
+          <strong>+8.000</strong>
+          <span>Pacientes atendidos</span>
+        </div>
+        <div class="stat">
+          <strong>98%</strong>
+          <span>Satisfação comprovada</span>
+        </div>
+        <div class="stat">
+          <strong>25+</strong>
+          <span>Tratamentos disponíveis</span>
+        </div>
+        <div class="stat">
+          <strong>12</strong>
+          <span>Especialistas na equipe</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SERVIÇOS ═══════════════ -->
+<section id="servicos">
+  <div class="servicos-header" data-aos="fade-up">
+    <div>
+      <p class="section-tag">Nossos serviços</p>
+      <h2 class="section-title">Tratamentos feitos<br>para <em>você</em></h2>
+    </div>
+    <a href="https://wa.me/5500000000000" class="btn-primary" target="_blank">Ver todos →</a>
+  </div>
+  <div class="servicos-grid">
+    <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+      <span class="service-icon">✦</span>
+      <span class="service-num">01</span>
+      <h3 class="service-name">Harmonização Facial</h3>
+      <p class="service-desc">Protocolo personalizado para equilibrar proporções e realçar seus traços naturais com resultado sutil e refinado.</p>
+      <a href="#" class="service-link">Saiba mais →</a>
+    </div>
+    <div class="service-card" data-aos="fade-up" data-aos-delay="80">
+      <span class="service-icon">◈</span>
+      <span class="service-num">02</span>
+      <h3 class="service-name">Toxina Botulínica</h3>
+      <p class="service-desc">Aplicação precisa de Botox para suavizar linhas de expressão, com efeito natural e longevidade comprovada.</p>
+      <a href="#" class="service-link">Saiba mais →</a>
+    </div>
+    <div class="service-card" data-aos="fade-up" data-aos-delay="160">
+      <span class="service-icon">◇</span>
+      <span class="service-num">03</span>
+      <h3 class="service-name">Preenchimento</h3>
+      <p class="service-desc">Uso de ácido hialurônico para restaurar volume, definir contornos e proporcionar jovialidade ao rosto.</p>
+      <a href="#" class="service-link">Saiba mais →</a>
+    </div>
+    <div class="service-card" data-aos="fade-up" data-aos-delay="240">
+      <span class="service-icon">❋</span>
+      <span class="service-num">04</span>
+      <h3 class="service-name">Skin Care Avançado</h3>
+      <p class="service-desc">Protocolos de rejuvenescimento e hidratação profunda, com ativos dermocosméticos de alta performance.</p>
+      <a href="#" class="service-link">Saiba mais →</a>
+    </div>
+    <div class="service-card" data-aos="fade-up" data-aos-delay="320">
+      <span class="service-icon">⬡</span>
+      <span class="service-num">05</span>
+      <h3 class="service-name">Bioestimuladores</h3>
+      <p class="service-desc">Estimulação natural da produção de colágeno para firmeza e elasticidade, com resultados progressivos e duradouros.</p>
+      <a href="#" class="service-link">Saiba mais →</a>
+    </div>
+    <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+      <span class="service-icon">◉</span>
+      <span class="service-num">06</span>
+      <h3 class="service-name">Laser & Tecnologia</h3>
+      <p class="service-desc">Tratamentos com equipamentos de última geração para manchas, flacidez e rejuvenescimento global da pele.</p>
+      <a href="#" class="service-link">Saiba mais →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ DIFERENCIAIS ═══════════════ -->
+<section id="diferenciais">
+  <div class="diferenciais-inner">
+    <div data-aos="fade-right" data-aos-duration="900">
+      <p class="section-tag">Por que nos escolher</p>
+      <h2 class="section-title">A excelência<br>em cada <em>detalhe</em></h2>
+      <div class="divider"></div>
+      <p class="section-body">Cada visita à Lumière é uma experiência cuidadosamente planejada para superar suas expectativas — do acolhimento ao resultado.</p>
+      <br><br>
+      <a href="#cta-final" class="btn-primary">Agendar consulta →</a>
+    </div>
+    <div class="diferenciais-list" data-aos="fade-left" data-aos-duration="900" data-aos-delay="150">
+      <div class="diferencial-item">
+        <div class="diferencial-icon">⊹</div>
+        <div>
+          <p class="diferencial-title">Atendimento Personalizado</p>
+          <p class="diferencial-desc">Cada protocolo é desenhado sob medida para sua anatomia, objetivos e estilo de vida únicos.</p>
+        </div>
+      </div>
+      <div class="diferencial-item">
+        <div class="diferencial-icon">◈</div>
+        <div>
+          <p class="diferencial-title">Tecnologia de Ponta</p>
+          <p class="diferencial-desc">Equipamentos certificados pela ANVISA e importados dos melhores fabricantes mundiais.</p>
+        </div>
+      </div>
+      <div class="diferencial-item">
+        <div class="diferencial-icon">✦</div>
+        <div>
+          <p class="diferencial-title">Equipe Especializada</p>
+          <p class="diferencial-desc">Médicos e esteticistas com formação internacional e atualização constante nas melhores técnicas.</p>
+        </div>
+      </div>
+      <div class="diferencial-item">
+        <div class="diferencial-icon">◇</div>
+        <div>
+          <p class="diferencial-title">Ambiente Premium</p>
+          <p class="diferencial-desc">Espaço projetado para proporcionar conforto, privacidade e uma experiência verdadeiramente luxuosa.</p>
+        </div>
+      </div>
+      <div class="diferencial-item">
+        <div class="diferencial-icon">❋</div>
+        <div>
+          <p class="diferencial-title">Resultados Naturais</p>
+          <p class="diferencial-desc">Nossa filosofia é realçar, não transformar. Resultados elegantes que preservam sua identidade.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ DEPOIMENTOS ═══════════════ -->
+<section id="depoimentos">
+  <div class="depoimentos-header" data-aos="fade-up">
+    <p class="section-tag">Depoimentos</p>
+    <h2 class="section-title">O que dizem nossas <em>clientes</em></h2>
+  </div>
+  <div class="slider-wrap" data-aos="fade-up" data-aos-delay="150">
+    <div class="slider-track" id="sliderTrack">
+      <div class="testimonial">
+        <div class="testimonial-inner">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"A experiência na Lumière foi transformadora. O resultado do preenchimento ficou extremamente natural, exatamente o que eu queria. A equipe é impecável e o atendimento é de outro nível."</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&q=80&auto=format" alt="Ana Carolina" class="author-avatar" loading="lazy" />
+            <div>
+              <p class="author-name">Ana Carolina M.</p>
+              <p class="author-title">Harmonização Facial · Cliente há 3 anos</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-inner">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Finalmente encontrei uma clínica onde me sinto ouvida e segura. A Dra. Beatriz entende exatamente o que preciso e os resultados sempre superam minhas expectativas."</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=96&q=80&auto=format" alt="Fernanda L." class="author-avatar" loading="lazy" />
+            <div>
+              <p class="author-name">Fernanda L.</p>
+              <p class="author-title">Skin Care & Botox · Cliente há 2 anos</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-inner">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"O ambiente é lindo, o atendimento é acolhedor e os resultados são incríveis. Recomendo a todos que buscam qualidade e sofisticação em tratamentos estéticos."</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1488716820095-cbe80883c496?w=96&q=80&auto=format" alt="Juliana P." class="author-avatar" loading="lazy" />
+            <div>
+              <p class="author-name">Juliana P.</p>
+              <p class="author-title">Bioestimuladores · Cliente há 1 ano</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-inner">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Minha pele nunca esteve tão bem! O protocolo de skin care personalizado que fizeram para mim mudou completamente minha autoestima. Profissionalismo acima de tudo."</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=96&q=80&auto=format" alt="Mariana S." class="author-avatar" loading="lazy" />
+            <div>
+              <p class="author-name">Mariana S.</p>
+              <p class="author-title">Skin Care Avançado · Cliente há 4 anos</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-inner">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Cheguei com muito receio e saí apaixonada pelo resultado. A equipe é extremamente capacitada e cuidadosa. Me sinto mais confiante do que nunca."</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=96&q=80&auto=format" alt="Camila R." class="author-avatar" loading="lazy" />
+            <div>
+              <p class="author-name">Camila R.</p>
+              <p class="author-title">Harmonização Facial · Nova cliente</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-inner">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Cada consulta é como uma experiência de spa de luxo. A atenção aos detalhes é impressionante, desde o acolhimento até o pós-procedimento. Simplesmente perfeito."</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1524502397800-2eeaad7c3fe5?w=96&q=80&auto=format" alt="Patricia N." class="author-avatar" loading="lazy" />
+            <div>
+              <p class="author-name">Patrícia N.</p>
+              <p class="author-title">Laser & Tecnologia · Cliente há 2 anos</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" id="prevBtn" aria-label="Anterior">←</button>
+      <div class="slider-dots" id="sliderDots"></div>
+      <button class="slider-btn" id="nextBtn" aria-label="Próximo">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ RESULTADOS ═══════════════ -->
+<section id="resultados">
+  <div class="resultados-header" data-aos="fade-up">
+    <p class="section-tag">Resultados</p>
+    <h2 class="section-title">Transformações <em>reais</em></h2>
+    <p class="section-body" style="margin-top:0.5rem">Cada resultado é único como cada paciente. Veja algumas das transformações realizadas em nossa clínica.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item" data-aos="fade-up" data-aos-delay="0">
+      <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=600&q=80&auto=format" alt="Resultado de harmonização facial" loading="lazy" />
+      <div class="gallery-overlay">
+        <div class="gallery-label"><strong>Harmonização Facial</strong>RESULTADO REAL</div>
+      </div>
+    </div>
+    <div class="gallery-item" data-aos="fade-up" data-aos-delay="80">
+      <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&q=80&auto=format" alt="Resultado de skin care" loading="lazy" />
+      <div class="gallery-overlay">
+        <div class="gallery-label"><strong>Skin Care Premium</strong>RESULTADO REAL</div>
+      </div>
+    </div>
+    <div class="gallery-item" data-aos="fade-up" data-aos-delay="160">
+      <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&q=80&auto=format" alt="Resultado de bioestimuladores" loading="lazy" />
+      <div class="gallery-overlay">
+        <div class="gallery-label"><strong>Bioestimuladores</strong>RESULTADO REAL</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CTA FINAL ═══════════════ -->
+<section id="cta-final">
+  <div class="cta-inner">
+    <p class="section-tag" data-aos="fade-up">Pronta para começar?</p>
+    <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">A sua melhor versão<br>começa <em>hoje</em></h2>
+    <p data-aos="fade-up" data-aos-delay="200">Agende sua avaliação gratuita e descubra o protocolo ideal para os seus objetivos. Nossa equipe está pronta para atendê-la.</p>
+    <div class="cta-buttons" data-aos="fade-up" data-aos-delay="300">
+      <a href="https://wa.me/5500000000000?text=Olá! Gostaria de agendar minha avaliação gratuita." class="btn-whatsapp" target="_blank">
+        ● WhatsApp — Agendar Agora
+      </a>
+      <a href="tel:+5500000000000" class="btn-primary">Ligar agora →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Lumi<span>ère</span> Clinic</a>
+      <p>Excelência em medicina estética e bem-estar. Tratamentos personalizados para realçar sua beleza natural com segurança e sofisticação.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link" aria-label="Instagram">in</a>
+        <a href="#" class="social-link" aria-label="Facebook">fb</a>
+        <a href="#" class="social-link" aria-label="TikTok">tk</a>
+        <a href="#" class="social-link" aria-label="YouTube">yt</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-title">Navegação</p>
+      <ul class="footer-links">
+        <li><a href="#sobre">Sobre a clínica</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#resultados">Resultados</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">Tratamentos</p>
+      <ul class="footer-links">
+        <li><a href="#">Harmonização Facial</a></li>
+        <li><a href="#">Toxina Botulínica</a></li>
+        <li><a href="#">Preenchimento</a></li>
+        <li><a href="#">Skin Care</a></li>
+        <li><a href="#">Bioestimuladores</a></li>
+        <li><a href="#">Laser & Tecnologia</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">Contato</p>
+      <div class="footer-contact">
+        <div class="contact-item">
+          <span>◎</span>
+          <span>Av.1200 — Sala 301<br>São Paulo, SP — 01310-100</span>
+        </div>
+        <div class="contact-item">
+          <span>◎</span>
+          <span>(11) 9 9000-0000</span>
+        </div>
+        <div class="contact-item">
+          <span>◎</span>
+          <span>contato@lumiereclinic.com.br</span>
+        </div>
+        <div class="contact-item">
+          <span>◎</span>
+          <span>Seg – Sex: 9h às 19h<br>Sáb: 9h às 15h</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Lumière Clinic — Site ilustrativo</span>
+    <span>Desenvolvido com ♥ — CRM/SP 000.000</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  // ── AOS init ──
+  AOS.init({ duration: 800, once: true, offset: 60, easing: 'ease-out-quart' });
+
+  // ── Custom cursor ──
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.14; ry += (my - ry) * 0.14;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+  document.querySelectorAll('a, button, .service-card, .gallery-item').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.width = '54px'; ring.style.height = '54px'; ring.style.opacity = '0.4'; });
+    el.addEventListener('mouseleave', () => { ring.style.width = '36px'; ring.style.height = '36px'; ring.style.opacity = '0.6'; });
+  });
+
+  // ── Nav scroll ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // ── Hero load ──
+  window.addEventListener('load', () => {
+    document.getElementById('hero').classList.add('loaded');
+  });
+
+  // ── Hamburger ──
+  const hamburger = document.getElementById('hamburger');
+  hamburger.addEventListener('click', () => nav.classList.toggle('open'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // ── Slider ──
+  const track = document.getElementById('sliderTrack');
+  const dots = document.getElementById('sliderDots');
+  const slides = track.querySelectorAll('.testimonial');
+  let current = 0;
+  let visibleCount = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+
+  function getVisible() {
+    return window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+  }
+
+  const totalSlides = slides.length;
+  const totalPages = () => totalSlides - getVisible() + 1;
+
+  function buildDots() {
+    dots.innerHTML = '';
+    for (let i = 0; i < totalPages(); i++) {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === current ? ' active' : '');
+      d.addEventListener('click', () => goTo(i));
+      dots.appendChild(d);
+    }
+  }
+
+  function goTo(i) {
+    const max = totalPages() - 1;
+    current = Math.max(0, Math.min(i, max));
+    const pct = (100 / getVisible()) * current;
+    track.style.transform = `translateX(-${pct}%)`;
+    dots.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('active', idx === current));
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+
+  buildDots();
+
+  // Auto-advance
+  let autoSlide = setInterval(() => goTo(current + 1 < totalPages() ? current + 1 : 0), 5000);
+  track.parentElement.addEventListener('mouseenter', () => clearInterval(autoSlide));
+  track.parentElement.addEventListener('mouseleave', () => {
+    autoSlide = setInterval(() => goTo(current + 1 < totalPages() ? current + 1 : 0), 5000);
+  });
+
+  window.addEventListener('resize', () => {
+    buildDots();
+    goTo(0);
+  });
+
+  // ── Smooth scroll nav ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        window.scrollTo({ top: target.offsetTop - 70, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ── Parallax hero ──
+  window.addEventListener('scroll', () => {
+    const bg = document.querySelector('.hero-bg');
+    if (bg) bg.style.transform = `translateY(${window.scrollY * 0.3}px) scale(1)`;
+  }, { passive: true });
+</script>
+</body>
+</html>

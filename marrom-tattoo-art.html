@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marrom Tattoo Art — Arte Eterna Marcada na Pele</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #0b0b0b;
+  --dark: #1a1a1a;
+  --brown: #3b2a1a;
+  --blood: #6e0f1a;
+  --blood-light: #9b1425;
+  --white: #eaeaea;
+  --white-dim: #aaaaaa;
+  --gold: #8a6a3a;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  line-height: 1.7;
+  cursor: none;
+  overflow-x: hidden;
+}
+
+/* ─── CUSTOM CURSOR ─── */
+#cursor {
+  position: fixed;
+  width: 14px; height: 14px;
+  background: var(--blood);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, background 0.2s;
+  mix-blend-mode: normal;
+  box-shadow: 0 0 12px var(--blood), 0 0 30px rgba(110,15,26,0.5);
+}
+#cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(110,15,26,0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.18s ease, width 0.2s, height 0.2s, opacity 0.2s;
+}
+body:hover #cursor-ring { opacity: 1; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--blood); }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; width: 100%;
+  z-index: 1000;
+  padding: 20px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(11,11,11,0.95) 0%, transparent 100%);
+  backdrop-filter: blur(4px);
+  border-bottom: 1px solid rgba(110,15,26,0.2);
+}
+.nav-logo {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: 28px;
+  color: var(--white);
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+.nav-logo span { color: var(--blood); }
+.nav-links { display: flex; gap: 40px; list-style: none; }
+.nav-links a {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--blood-light); }
+.nav-cta {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: none;
+  border: 1px solid var(--blood);
+  color: var(--white);
+  padding: 10px 24px;
+  cursor: none;
+  transition: all 0.3s;
+}
+.nav-cta:hover {
+  background: var(--blood);
+  box-shadow: 0 0 20px rgba(110,15,26,0.7), 0 0 50px rgba(110,15,26,0.3);
+}
+
+/* ─── HERO ─── */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  text-align: center;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(59,42,26,0.4) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 50%, rgba(110,15,26,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 30%, rgba(110,15,26,0.1) 0%, transparent 40%),
+    linear-gradient(180deg, #0b0b0b 0%, #0f0709 40%, #1a0b0d 70%, #0b0b0b 100%);
+}
+/* SVG tattoo silhouette overlay */
+.hero-tattoo-bg {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800'%3E%3Cdefs%3E%3Cfilter id='blur'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3C/defs%3E%3Cg opacity='0.04' fill='%23eaeaea' filter='url(%23blur)'%3E%3Cpath d='M400 50 L430 150 L500 130 L450 200 L480 290 L400 240 L320 290 L350 200 L300 130 L370 150Z'/%3E%3Ccircle cx='400' cy='400' r='200' fill='none' stroke='%23eaeaea' stroke-width='0.5'/%3E%3Ccircle cx='400' cy='400' r='180' fill='none' stroke='%23eaeaea' stroke-width='0.3'/%3E%3Cpath d='M200 400 Q300 300 400 400 Q500 500 600 400' fill='none' stroke='%23eaeaea' stroke-width='0.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 600px;
+  background-position: center;
+  opacity: 0.5;
+}
+#particles-canvas {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  animation: heroFadeIn 1.8s ease forwards;
+}
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: var(--blood-light);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: heroFadeIn 1.2s 0.3s ease forwards;
+}
+.hero-title {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: clamp(64px, 10vw, 130px);
+  line-height: 0.9;
+  color: var(--white);
+  margin-bottom: 10px;
+  text-shadow: 0 0 80px rgba(110,15,26,0.3), 2px 2px 0 rgba(0,0,0,0.8);
+  opacity: 0;
+  animation: heroFadeIn 1.4s 0.5s ease forwards;
+}
+.hero-subtitle-gothic {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: clamp(26px, 4vw, 48px);
+  color: var(--blood);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: heroFadeIn 1.4s 0.7s ease forwards;
+}
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(18px, 2.5vw, 26px);
+  color: var(--white-dim);
+  letter-spacing: 2px;
+  margin-bottom: 56px;
+  opacity: 0;
+  animation: heroFadeIn 1.4s 0.9s ease forwards;
+}
+.hero-ornament {
+  color: var(--blood);
+  font-size: 24px;
+  margin: 0 12px;
+  opacity: 0.7;
+}
+.btn-glow {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--blood);
+  border: none;
+  padding: 18px 48px;
+  cursor: none;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+  box-shadow: 0 0 20px rgba(110,15,26,0.5), 0 0 60px rgba(110,15,26,0.2), inset 0 1px 0 rgba(255,255,255,0.1);
+  opacity: 0;
+  animation: heroFadeIn 1.4s 1.1s ease forwards;
+}
+.btn-glow::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+}
+.btn-glow:hover::before { transform: translateX(100%); }
+.btn-glow:hover {
+  box-shadow: 0 0 40px rgba(110,15,26,0.9), 0 0 100px rgba(110,15,26,0.4), 0 0 160px rgba(110,15,26,0.2);
+  transform: translateY(-2px);
+}
+.hero-scroll {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--white-dim); opacity: 0.5;
+  animation: heroFadeIn 1s 1.8s ease forwards;
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--blood), transparent);
+  animation: scrollPulse 2s infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.1); }
+}
+.divider-ornament {
+  text-align: center;
+  font-size: 28px;
+  color: var(--blood);
+  letter-spacing: 16px;
+  margin: 0;
+  opacity: 0.6;
+}
+
+/* ─── SECTION BASE ─── */
+section { padding: 120px 60px; }
+.section-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--blood);
+  margin-bottom: 16px;
+  display: block;
+}
+.section-title {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1;
+  margin-bottom: 24px;
+}
+.section-divider {
+  width: 80px; height: 1px;
+  background: linear-gradient(to right, var(--blood), transparent);
+  margin-bottom: 40px;
+}
+
+/* ─── REVEAL ANIMATIONS ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ─── ABOUT ─── */
+#about {
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+#about::before {
+  content: '';
+  position: absolute; left: -200px; top: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(110,15,26,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.about-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1.2fr; gap: 100px;
+  align-items: center;
+}
+.about-image-wrap {
+  position: relative;
+}
+.about-image-frame {
+  position: relative;
+  padding: 20px;
+}
+.about-image-frame::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 70%; height: 70%;
+  border-top: 1px solid var(--blood);
+  border-left: 1px solid var(--blood);
+}
+.about-image-frame::after {
+  content: '';
+  position: absolute; bottom: 0; right: 0;
+  width: 70%; height: 70%;
+  border-bottom: 1px solid var(--blood);
+  border-right: 1px solid var(--blood);
+}
+.about-img-placeholder {
+  width: 100%; aspect-ratio: 3/4;
+  background: 
+    linear-gradient(135deg, #1a1a1a 0%, #2a1a1a 40%, #1a0d0d 70%, #0f0f0f 100%);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+.about-img-placeholder::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse at 30% 20%, rgba(110,15,26,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(59,42,26,0.2) 0%, transparent 50%);
+}
+.artist-silhouette {
+  font-size: 120px;
+  opacity: 0.15;
+  position: relative;
+  z-index: 1;
+}
+.artist-name-overlay {
+  position: absolute; bottom: 30px; left: 0; right: 0; text-align: center;
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: 22px;
+  color: var(--blood);
+  letter-spacing: 4px;
+}
+.about-ornament-corner {
+  position: absolute;
+  font-size: 40px; color: var(--blood); opacity: 0.4;
+}
+.about-text .section-title { color: var(--white); }
+.about-bio {
+  color: var(--white-dim);
+  font-style: italic;
+  margin-bottom: 32px;
+  font-size: 19px;
+}
+.about-specialties { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.about-specialties li {
+  display: flex; align-items: center; gap: 16px;
+  font-family: 'Cinzel', serif; font-size: 12px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--white-dim);
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(110,15,26,0.2);
+}
+.about-specialties li::before {
+  content: '✦';
+  color: var(--blood);
+  font-size: 10px;
+}
+.about-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 24px; margin-top: 48px;
+}
+.stat-item { text-align: center; }
+.stat-number {
+  font-family: 'Cinzel', serif;
+  font-size: 38px; font-weight: 900;
+  color: var(--blood);
+  display: block;
+}
+.stat-label {
+  font-family: 'Cinzel', serif; font-size: 9px;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--white-dim);
+}
+
+/* ─── PORTFOLIO ─── */
+#portfolio {
+  background: var(--black);
+  position: relative;
+}
+.portfolio-header { text-align: center; margin-bottom: 80px; max-width: 600px; margin-left: auto; margin-right: auto; }
+.portfolio-header .section-divider { margin-left: auto; margin-right: auto; background: linear-gradient(to right, transparent, var(--blood), transparent); width: 120px; }
+.gallery-grid {
+  max-width: 1300px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto;
+  gap: 4px;
+}
+.gallery-item {
+  position: relative; overflow: hidden; cursor: none;
+  background: var(--dark);
+}
+.gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.gallery-item:nth-child(4) { grid-column: span 2; }
+.gallery-placeholder {
+  width: 100%; height: 100%; min-height: 280px;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 12px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.6s ease;
+}
+.gallery-item:hover .gallery-placeholder { transform: scale(1.05); }
+/* Each gallery item gets a unique dark art background */
+.gp-1 { background: linear-gradient(135deg, #0f0f12, #1a0a0f, #2a1a1a); }
+.gp-2 { background: linear-gradient(225deg, #0a0f0f, #1a1a0a, #0f0f0f); }
+.gp-3 { background: linear-gradient(45deg, #0f0a0f, #1a0f1a, #2a1a2a); }
+.gp-4 { background: linear-gradient(315deg, #0f0f0a, #1a1a0f, #2a2a1a); }
+.gp-5 { background: linear-gradient(135deg, #0a0a0f, #0f1a1a, #1a2a2a); }
+.gp-6 { background: linear-gradient(225deg, #0f0a0a, #1a0f0f, #2a1a1a); }
+.tattoo-icon {
+  font-size: 80px; opacity: 0.1;
+  position: absolute;
+  transition: opacity 0.4s, transform 0.4s;
+}
+.gallery-item:hover .tattoo-icon { opacity: 0.2; transform: scale(1.1) rotate(5deg); }
+.gallery-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--white-dim); position: relative; z-index: 1;
+  opacity: 0.6;
+}
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: rgba(110,15,26,0);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.4s;
+}
+.gallery-item:hover .gallery-overlay {
+  background: rgba(110,15,26,0.15);
+  box-shadow: inset 0 0 60px rgba(110,15,26,0.3);
+}
+.gallery-hover-icon {
+  opacity: 0; font-size: 32px;
+  transition: opacity 0.3s;
+  color: var(--white);
+}
+.gallery-item:hover .gallery-hover-icon { opacity: 0.8; }
+.gallery-border {
+  position: absolute; inset: 0;
+  border: 1px solid rgba(110,15,26,0);
+  transition: border-color 0.4s;
+  pointer-events: none;
+}
+.gallery-item:hover .gallery-border { border-color: rgba(110,15,26,0.5); }
+
+/* LIGHTBOX */
+#lightbox {
+  position: fixed; inset: 0; z-index: 9000;
+  background: rgba(0,0,0,0.95);
+  display: none; align-items: center; justify-content: center;
+  backdrop-filter: blur(8px);
+}
+#lightbox.open { display: flex; }
+.lightbox-content {
+  max-width: 700px; width: 90%; text-align: center; position: relative;
+}
+.lightbox-placeholder {
+  width: 100%; aspect-ratio: 4/3;
+  background: var(--dark);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 100px; opacity: 0.2;
+  border: 1px solid rgba(110,15,26,0.3);
+}
+.lightbox-close {
+  position: absolute; top: -50px; right: 0;
+  font-family: 'Cinzel', serif; font-size: 12px;
+  letter-spacing: 3px; color: var(--white-dim);
+  cursor: none; background: none; border: none;
+  text-transform: uppercase;
+}
+.lightbox-close:hover { color: var(--blood); }
+
+/* ─── SERVICES ─── */
+#services {
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+#services::after {
+  content: '';
+  position: absolute; right: -100px; bottom: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(110,15,26,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.services-header { text-align: center; margin-bottom: 80px; }
+.services-header .section-divider { margin: 0 auto; background: linear-gradient(to right, transparent, var(--blood), transparent); width: 120px; }
+.services-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+}
+.service-card {
+  background: var(--black);
+  border: 1px solid rgba(110,15,26,0.3);
+  padding: 48px 40px;
+  position: relative;
+  transition: all 0.4s;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--blood), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.service-card:hover { border-color: var(--blood); transform: translateY(-4px); }
+.service-card:hover::before { opacity: 1; }
+.service-card:hover { box-shadow: 0 20px 60px rgba(110,15,26,0.15), 0 0 0 1px rgba(110,15,26,0.2); }
+.service-icon {
+  font-size: 42px; margin-bottom: 24px;
+  display: block;
+  filter: drop-shadow(0 0 8px rgba(110,15,26,0.4));
+}
+.service-name {
+  font-family: 'Cinzel', serif;
+  font-size: 16px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.service-desc {
+  color: var(--white-dim);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.8;
+}
+.service-tag {
+  display: inline-block;
+  margin-top: 20px;
+  font-family: 'Cinzel', serif;
+  font-size: 9px; letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--blood);
+  border: 1px solid rgba(110,15,26,0.4);
+  padding: 6px 14px;
+}
+
+/* ─── CONTACT ─── */
+#contact {
+  background: var(--black);
+  position: relative;
+}
+.contact-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+}
+.contact-left .section-title { color: var(--white); }
+.contact-info { display: flex; flex-direction: column; gap: 28px; margin-top: 48px; }
+.contact-item {
+  display: flex; align-items: flex-start; gap: 20px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(110,15,26,0.2);
+}
+.contact-item-icon {
+  font-size: 22px; flex-shrink: 0; margin-top: 2px;
+  color: var(--blood);
+}
+.contact-item-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px; letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--blood);
+  margin-bottom: 4px;
+}
+.contact-item-value {
+  color: var(--white-dim);
+  font-size: 16px;
+}
+.contact-item-value a {
+  color: var(--white-dim); text-decoration: none;
+  transition: color 0.3s;
+}
+.contact-item-value a:hover { color: var(--blood-light); }
+
+/* Map placeholder */
+.map-wrap {
+  position: relative;
+}
+.map-placeholder {
+  width: 100%; height: 380px;
+  background: linear-gradient(135deg, #0f0f12, #1a1214, #1a1a1a);
+  border: 1px solid rgba(110,15,26,0.3);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 16px;
+  position: relative; overflow: hidden;
+}
+.map-placeholder::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: 
+    repeating-linear-gradient(0deg, rgba(110,15,26,0.03) 0px, rgba(110,15,26,0.03) 1px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(90deg, rgba(110,15,26,0.03) 0px, rgba(110,15,26,0.03) 1px, transparent 1px, transparent 40px);
+}
+.map-icon { font-size: 48px; opacity: 0.3; position: relative; z-index: 1; }
+.map-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--blood);
+  position: relative; z-index: 1;
+}
+.map-address {
+  font-style: italic; color: var(--white-dim);
+  font-size: 16px; text-align: center;
+  position: relative; z-index: 1;
+  padding: 0 40px;
+}
+.hours-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-top: 24px;
+}
+.hours-item {
+  background: rgba(110,15,26,0.06);
+  border: 1px solid rgba(110,15,26,0.15);
+  padding: 14px 16px;
+}
+.hours-day {
+  font-family: 'Cinzel', serif; font-size: 9px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--blood); margin-bottom: 4px;
+}
+.hours-time { font-style: italic; color: var(--white-dim); font-size: 14px; }
+.social-links { display: flex; gap: 16px; margin-top: 32px; }
+.social-btn {
+  font-family: 'Cinzel', serif;
+  font-size: 10px; letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  text-decoration: none; color: var(--white);
+  border: 1px solid rgba(110,15,26,0.4);
+  transition: all 0.3s;
+  cursor: none;
+}
+.social-btn:hover {
+  border-color: var(--blood);
+  background: rgba(110,15,26,0.1);
+  box-shadow: 0 0 20px rgba(110,15,26,0.2);
+}
+.btn-glow-outline {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 11px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--white);
+  border: 1px solid var(--blood); padding: 16px 36px;
+  text-decoration: none; cursor: none; margin-top: 32px;
+  transition: all 0.4s;
+  background: transparent;
+}
+.btn-glow-outline:hover {
+  background: var(--blood);
+  box-shadow: 0 0 30px rgba(110,15,26,0.6);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: #070707;
+  border-top: 1px solid rgba(110,15,26,0.3);
+  padding: 60px;
+  text-align: center;
+}
+.footer-gothic-symbols {
+  font-size: 28px; letter-spacing: 20px;
+  color: var(--blood); opacity: 0.4;
+  margin-bottom: 32px;
+  line-height: 1;
+}
+.footer-logo {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: 36px; color: var(--white);
+  margin-bottom: 16px;
+}
+.footer-logo span { color: var(--blood); }
+.footer-tagline {
+  font-style: italic; color: var(--white-dim);
+  font-size: 15px; margin-bottom: 40px;
+}
+.footer-links {
+  display: flex; justify-content: center; gap: 40px;
+  list-style: none; margin-bottom: 40px;
+}
+.footer-links a {
+  font-family: 'Cinzel', serif; font-size: 9px;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--white-dim); text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--blood); }
+.footer-bottom {
+  font-family: 'Cinzel', serif; font-size: 9px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(170,170,170,0.3);
+}
+.footer-separator {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--blood), transparent);
+  margin: 0 auto 40px;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  section { padding: 80px 24px; }
+  .about-grid { grid-template-columns: 1fr; gap: 60px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+  .gallery-item:nth-child(4) { grid-column: span 1; }
+  .services-grid { grid-template-columns: 1fr; }
+  .contact-inner { grid-template-columns: 1fr; gap: 60px; }
+  .about-stats { grid-template-columns: repeat(3, 1fr); }
+  footer { padding: 40px 24px; }
+  .footer-links { gap: 20px; flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item:nth-child(1),
+  .gallery-item:nth-child(4) { grid-column: span 1; }
+  .hours-grid { grid-template-columns: 1fr; }
+  .social-links { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <div class="lightbox-content">
+    <button class="lightbox-close" onclick="closeLightbox()">✕ Fechar</button>
+    <div class="lightbox-placeholder" id="lightbox-inner">🎨</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Marrom <span>Tattoo</span> Art</a>
+  <ul class="nav-links">
+    <li><a href="#about">Artista</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#services">Serviços</a></li>
+    <li><a href="#contact">Contato</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Agendar</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-tattoo-bg"></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Estúdio de Tatuagem ✦</p>
+    <h1 class="hero-title">Marrom</h1>
+    <p class="hero-subtitle-gothic">Tattoo Art</p>
+    <p class="hero-tagline">
+      <span class="hero-ornament">✦</span>
+      Arte eterna marcada na pele
+      <span class="hero-ornament">✦</span>
+    </p>
+    <a href="#contact" class="btn-glow">Agendar Sessão</a>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div style="background:#0b0b0b; padding: 24px 0; text-align:center;">
+  <div class="divider-ornament">✦ ✙ ✦ ✙ ✦</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-image-wrap reveal-left">
+      <div class="about-image-frame">
+        <div class="about-img-placeholder">
+          <div class="artist-silhouette">🕯️</div>
+          <div class="artist-name-overlay">Marrom</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-text reveal-right">
+      <span class="section-label">✦ O Artista</span>
+      <h2 class="section-title">A Arte<br>que Permanece</h2>
+      <div class="section-divider"></div>
+      <p class="about-bio">
+        Nascido da sombra e do instinto criativo, Marrom traz à pele uma visão única onde o dark se encontra com o sublime. Cada traço é uma decisão irreversível — como as histórias que carregamos para sempre.
+      </p>
+      <p style="color:var(--white-dim); font-size:17px; margin-bottom:32px;">
+        Com mais de uma década mergulhado na arte da tatuagem, ele fundou o Marrom Tattoo Art para ser um santuário da arte obscura e da expressão autêntica.
+      </p>
+
+      <ul class="about-specialties">
+        <li>Blackwork & Dotwork</li>
+        <li>Realismo Sombrio</li>
+        <li>Fine Line & Ornamental</li>
+        <li>Dark Art & Surrealismo</li>
+        <li>Cover-up Especializado</li>
+      </ul>
+
+      <div class="about-stats">
+        <div class="stat-item">
+          <span class="stat-number">12+</span>
+          <span class="stat-label">Anos de Arte</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">3k+</span>
+          <span class="stat-label">Tatuagens</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Dedicação</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-header reveal">
+    <span class="section-label">✦ Galeria</span>
+    <h2 class="section-title">Trabalhos</h2>
+    <div class="section-divider"></div>
+    <p style="color:var(--white-dim); font-style:italic;">Cada peça conta uma história que a pele não esquece.</p>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item reveal" onclick="openLightbox('⚡','Blackwork Ornamental')">
+      <div class="gallery-placeholder gp-1">
+        <div class="tattoo-icon">⚡</div>
+        <span class="gallery-label">Blackwork Ornamental</span>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-hover-icon">🔍</span></div>
+      <div class="gallery-border"></div>
+    </div>
+
+    <div class="gallery-item reveal" onclick="openLightbox('🌹','Dark Florals')">
+      <div class="gallery-placeholder gp-2">
+        <div class="tattoo-icon">🌹</div>
+        <span class="gallery-label">Dark Florals</span>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-hover-icon">🔍</span></div>
+      <div class="gallery-border"></div>
+    </div>
+
+    <div class="gallery-item reveal" onclick="openLightbox('🐍','Serpentina')">
+      <div class="gallery-placeholder gp-3">
+        <div class="tattoo-icon">🐍</div>
+        <span class="gallery-label">Serpentina</span>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-hover-icon">🔍</span></div>
+      <div class="gallery-border"></div>
+    </div>
+
+    <div class="gallery-item reveal" onclick="openLightbox('🦅','Realismo Sombrio')">
+      <div class="gallery-placeholder gp-4">
+        <div class="tattoo-icon">🦅</div>
+        <span class="gallery-label">Realismo Sombrio</span>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-hover-icon">🔍</span></div>
+      <div class="gallery-border"></div>
+    </div>
+
+    <div class="gallery-item reveal" onclick="openLightbox('💀','Fine Line Skull')">
+      <div class="gallery-placeholder gp-5">
+        <div class="tattoo-icon">💀</div>
+        <span class="gallery-label">Fine Line Skull</span>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-hover-icon">🔍</span></div>
+      <div class="gallery-border"></div>
+    </div>
+
+    <div class="gallery-item reveal" onclick="openLightbox('🌑','Dotwork Lunar')">
+      <div class="gallery-placeholder gp-6">
+        <div class="tattoo-icon">🌑</div>
+        <span class="gallery-label">Dotwork Lunar</span>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-hover-icon">🔍</span></div>
+      <div class="gallery-border"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <span class="section-label">✦ O Que Fazemos</span>
+    <h2 class="section-title">Serviços</h2>
+    <div class="section-divider"></div>
+    <p style="color:var(--white-dim); font-style:italic; max-width:500px; margin:0 auto;">Cada serviço é executado com precisão cirúrgica e alma artística.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">✒️</span>
+      <div class="service-name">Tatuagem Personalizada</div>
+      <p class="service-desc">Do conceito à pele — desenvolvemos o design exclusivo para você. Cada peça é única, nunca repetida, nascida da sua história.</p>
+      <span class="service-tag">✦ Arte Exclusiva</span>
+    </div>
+
+    <div class="service-card reveal">
+      <span class="service-icon">🗡️</span>
+      <div class="service-name">Cover-up</div>
+      <p class="service-desc">Transformamos o passado em algo novo. Com maestria técnica e visão artística, redesenhamos sobre tatuagens antigas com resultados impressionantes.</p>
+      <span class="service-tag">✦ Transformação</span>
+    </div>
+
+    <div class="service-card reveal">
+      <span class="service-icon">🌹</span>
+      <div class="service-name">Retoques</div>
+      <p class="service-desc">A perfeição não tem prazo. Retoques para preservar a intensidade, o contraste e os detalhes da sua tatuagem ao longo dos anos.</p>
+      <span class="service-tag">✦ Perfeição Contínua</span>
+    </div>
+
+    <div class="service-card reveal">
+      <span class="service-icon">⚜️</span>
+      <div class="service-name">Piercing</div>
+      <p class="service-desc">Adornos corporais com joias selecionadas e técnica impecável. Ambiente esterilizado, procedimento seguro e estética impecável.</p>
+      <span class="service-tag">✦ Arte Corporal</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left reveal-left">
+      <span class="section-label">✦ Encontre-nos</span>
+      <h2 class="section-title">Localização<br>& Contato</h2>
+      <div class="section-divider"></div>
+
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="contact-item-icon">📍</span>
+          <div>
+            <div class="contact-item-label">Endereço</div>
+            <div class="contact-item-value">Rua das Sombras, 666 — Vila Gótica<br>São Paulo, SP — Brasil</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">📱</span>
+          <div>
+            <div class="contact-item-label">WhatsApp</div>
+            <div class="contact-item-value"><a href="https://wa.me/5511999999999" target="_blank">(11) 99999-9999</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">📷</span>
+          <div>
+            <div class="contact-item-label">Instagram</div>
+            <div class="contact-item-value"><a href="https://instagram.com/marromtattooart" target="_blank">@marromtattooart</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-links">
+        <a href="https://wa.me/5511999999999" target="_blank" class="social-btn">WhatsApp</a>
+        <a href="https://instagram.com/marromtattooart" target="_blank" class="social-btn">Instagram</a>
+      </div>
+
+      <a href="https://wa.me/5511999999999" target="_blank" class="btn-glow-outline">✦ Agendar Sessão</a>
+    </div>
+
+    <div class="contact-right reveal-right">
+      <div class="map-placeholder">
+        <div class="map-icon">🗺️</div>
+        <div class="map-label">Marrom Tattoo Art</div>
+        <div class="map-address">Rua das Sombras, 666<br>Vila Gótica — São Paulo, SP</div>
+      </div>
+
+      <div class="hours-grid" style="margin-top:24px;">
+        <div class="hours-item">
+          <div class="hours-day">Segunda — Sexta</div>
+          <div class="hours-time">10:00 — 20:00</div>
+        </div>
+        <div class="hours-item">
+          <div class="hours-day">Sábado</div>
+          <div class="hours-time">10:00 — 18:00</div>
+        </div>
+        <div class="hours-item">
+          <div class="hours-day">Domingo</div>
+          <div class="hours-time">Mediante Agendamento</div>
+        </div>
+        <div class="hours-item" style="background:rgba(110,15,26,0.1); border-color:rgba(110,15,26,0.3);">
+          <div class="hours-day">Agendamentos</div>
+          <div class="hours-time">Via WhatsApp</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-gothic-symbols">☩ ✦ ☽ ✦ ☩ ✦ ☽ ✦ ☩</div>
+  <div class="footer-logo">Marrom <span>Tattoo</span> Art</div>
+  <p class="footer-tagline">Arte eterna marcada na pele — São Paulo, Brasil</p>
+  <div class="footer-separator"></div>
+  <ul class="footer-links">
+    <li><a href="#about">Artista</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#services">Serviços</a></li>
+    <li><a href="#contact">Contato</a></li>
+  </ul>
+  <div class="footer-gothic-symbols" style="font-size:16px; letter-spacing:12px; margin-bottom:24px;">✦ ✙ ✦ ✙ ✦</div>
+  <p class="footer-bottom">© 2025 Marrom Tattoo Art — Todos os direitos reservados ✦ São Paulo, SP</p>
+</footer>
+
+<script>
+// ─── CURSOR ───
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  cursorRing.style.left = rx + 'px';
+  cursorRing.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .gallery-item, .service-card, .nav-cta').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+    cursorRing.style.width = '60px';
+    cursorRing.style.height = '60px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    cursorRing.style.width = '36px';
+    cursorRing.style.height = '36px';
+  });
+});
+
+// ─── PARTICLES ───
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height + canvas.height;
+    this.size = Math.random() * 2 + 0.5;
+    this.speed = Math.random() * 0.6 + 0.2;
+    this.opacity = Math.random() * 0.25 + 0.05;
+    this.drift = (Math.random() - 0.5) * 0.4;
+  }
+  update() {
+    this.y -= this.speed;
+    this.x += this.drift;
+    this.opacity -= 0.0003;
+    if (this.y < -10 || this.opacity <= 0) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${Math.random() > 0.7 ? '110,15,26' : '234,234,234'},${this.opacity})`;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 80; i++) {
+  const p = new Particle();
+  p.y = Math.random() * canvas.height;
+  particles.push(p);
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ─── SCROLL REVEAL ───
+const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), 80);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// ─── LIGHTBOX ───
+function openLightbox(icon, label) {
+  const lb = document.getElementById('lightbox');
+  const inner = document.getElementById('lightbox-inner');
+  inner.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:20px;font-size:100px;opacity:0.15;">${icon}<div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--blood);opacity:1;">${label}</div></div>`;
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+// ─── CLICK SOUND ───
+function playClick() {
+  try {
+    const ctx2 = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx2.createOscillator();
+    const gain = ctx2.createGain();
+    osc.connect(gain); gain.connect(ctx2.destination);
+    osc.frequency.setValueAtTime(120, ctx2.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(60, ctx2.currentTime + 0.1);
+    gain.gain.setValueAtTime(0.08, ctx2.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx2.currentTime + 0.15);
+    osc.start(); osc.stop(ctx2.currentTime + 0.15);
+  } catch(e) {}
+}
+document.querySelectorAll('a, button, .gallery-item').forEach(el => {
+  el.addEventListener('click', playClick);
+});
+
+// ─── NAV SCROLL EFFECT ───
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 80) {
+    nav.style.background = 'rgba(11,11,11,0.97)';
+    nav.style.borderBottomColor = 'rgba(110,15,26,0.4)';
+  } else {
+    nav.style.background = 'linear-gradient(to bottom, rgba(11,11,11,0.95) 0%, transparent 100%)';
+    nav.style.borderBottomColor = 'rgba(110,15,26,0.2)';
+  }
+});
+</script>
+</body>
+</html>
